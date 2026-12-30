@@ -23,7 +23,7 @@ button,.file{min-height:48px;border:3px solid var(--ink);border-radius:14px;back
 #note{margin:0 0 12px}
 /* the red dome, big and small */
 .dome{display:block;position:relative;aspect-ratio:1;border-radius:50%;background:var(--ink)}
-.dome i{position:absolute;inset:5% 5% 13%;border-radius:50%;background:radial-gradient(ellipse 46% 26% at 40% 20%,#fff8,transparent),linear-gradient(var(--hi),var(--c));box-shadow:0 var(--d) 0 var(--deep);color:#fff;display:grid;place-items:center;font:normal clamp(44px,14vw,68px)/1 "Lilita One",Impact,sans-serif;transition:transform .05s,box-shadow .05s}
+.dome i{position:absolute;inset:5% 5% 13%;border-radius:50%;background:radial-gradient(ellipse 46% 26% at 40% 20%,#fff8,transparent),linear-gradient(var(--hi),var(--c));box-shadow:0 var(--d) 0 var(--deep);color:#fff;display:grid;place-items:center;text-align:center;padding:0 12%;font:normal clamp(44px,14vw,68px)/1 "Lilita One",Impact,sans-serif;transition:transform .05s,box-shadow .05s}
 #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
 #grid button{display:grid;justify-items:center;gap:10px;padding:18px 10px 14px;border-radius:22px}
 #grid .dome{width:min(62%,150px);--d:11px}
@@ -69,7 +69,7 @@ button,.file{min-height:48px;border:3px solid var(--ink);border-radius:14px;back
 const SOUNDS=[
   {id:'message',name:'Snapchat message',file:'message.mp3',col:['#f53a3c','#e8202a','#8d0b16']},
   {id:'applepay',name:'Apple Pay',file:'applepay.mp3',col:['#4a4a50','#29292d','#08080a']},
-  {id:'sound3',name:'Apple notification',file:'sound3.mp3',col:['#3f8dff','#1c66e6','#0c3480']}
+  {id:'sound3',name:'Apple notif',say:'Apple notif',file:'sound3.mp3',col:['#3f8dff','#1c66e6','#0c3480']}
 ];
 const $=i=>document.getElementById(i),hit=$('hit'),live=new Set(),bufs={};
 const load=k=>{try{return localStorage.getItem(k)}catch{return null}};
@@ -96,7 +96,7 @@ function show(){
   auto(false);hush();times=[];
   cur=SOUNDS.find(s=>s.id===location.hash.slice(1))||null;
   $('menu').hidden=!!cur;$('sound').hidden=$('back').hidden=!cur;
-  if(cur){paint($('sound'),cur);$('title').textContent=cur.name;get(cur).catch(()=>note("That sound didn't load. Refresh and try again."));rate()}else menu();
+  if(cur){paint($('sound'),cur);$('title').textContent=cur.name;hit.firstChild.textContent=cur.say||'SPAM';get(cur).catch(()=>note("That sound didn't load. Refresh and try again."));rate()}else menu();
   scrollTo(0,0);
 }
 function audio(){
